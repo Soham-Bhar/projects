@@ -17,12 +17,22 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - href: projects/quadruple-pendulum/index.qmd
-        text: Quadruple Pendulum
-      - href: projects/quantum-bouncer/index.qmd
-        text: Quantum Bouncer
+      - text: Computational
+        menu:
+          - href: projects/quadruple-pendulum/index.qmd
+            text: Driven Quadruple Pendulum
+          - href: projects/quantum-bouncer/index.qmd
+            text: Quantum Bouncer
+          - href: projects/collisions-thermal-ablation/index.qmd
+            text: Asteroid Deflection
       - href: projects/experimental-physics/index.qmd
         text: Experimental Physics
+      - text: Data and Signals
+        menu:
+          - href: projects/data-science/index.qmd
+            text: Diabetes Prediction
+          - href: projects/sensor-processing/index.qmd
+            text: IMU Characterisation
     right:
       - icon: github
         href: https://github.com/Soham-Bhar/projects

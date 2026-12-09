@@ -1,0 +1,24 @@
+Experiment 1(i) - NaCl (200) lattice plane spacing
+Mean of 3 survey scans, 2.5-26 deg, 0.1 deg steps, 2 s per step.
+
+K-alpha   n=1  beta =   7.260 deg (theory   7.239, +0.020)  d =  281.22 pm (-0.28 %)
+K-alpha   n=2  beta =  14.601 deg (theory  14.598, +0.003)  d =  281.95 pm (-0.02 %)
+K-alpha   n=3  beta =  22.222 deg (theory  22.213, +0.010)  d =  281.89 pm (-0.04 %)
+K-beta    n=1  beta =   6.443 deg (theory   6.437, +0.006)  d =  281.73 pm (-0.10 %)
+K-beta    n=2  beta =  12.970 deg (theory  12.957, +0.013)  d =  281.73 pm (-0.10 %)
+K-beta    n=3  beta =  19.677 deg (theory  19.653, +0.024)  d =  281.68 pm (-0.12 %)
+
+mean of the six reflections  : d = 281.70 +- 0.11 pm  (-0.11 %)
+  uncertainty: sd(beta_peak) over the three scans, propagated through
+  delta_d/d = cot(beta) delta_beta, combined in quadrature over the six.
+joint fit for d and offset   : d = 281.97 +- 0.37 pm  (-0.01 %)
+goniometer zero offset       : +0.0111 +- 0.0142 deg  (0.8 sigma from zero)
+correlation(d, offset)       : +0.968  (the two are nearly degenerate
+                               over this angular range)
+rms residual of the joint fit: 0.0074 deg  (angular step is 0.1 deg)
+literature d                 : 282.01 pm
+
+The joint fit exists because a constant goniometer offset and an error in d
+have different angular signatures: the offset is identical at every angle,
+while a d error grows as tan(beta). Six reflections spanning 6 to 22 deg
+separate them. The offset is the value used in the uncertainty budget.

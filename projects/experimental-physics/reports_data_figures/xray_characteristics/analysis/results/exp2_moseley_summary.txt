@@ -1,0 +1,38 @@
+Experiment 2 - K absorption edges, Moseley's law, Rydberg constant
+
+Each foil is divided by the reference scan recorded next to it in time:
+  Zr  ref2 (10 s, before the Zr scans)
+  Mo  mean of the three 5 s references
+  Ag  mean of the three 5 s references
+  In  ref1 (10 s, before the In scans)
+
+ref2/ref1 over the strong points = 0.9046, so the tube output changed
+between the In block and the Zr block; pairing each foil with its own
+reference removes that drift from T.
+
+Edge rule: largest single step up in T, then the half-height crossing between
+the mean of the 3 points before the step and the 3 points after it.
+
+Uncertainty in lambda_K is the standard deviation of the edge position over
+the repeat scans of that foil, propagated through y = lambda_K^(-1/2) and a
+weighted least-squares Moseley fit.
+
+el   Z   lam_K/pm         lit/pm      dev/pm     E_K/keV     lit/keV
+Zr   40  68.29 +- 0.01    68.89       -0.59      18.155      17.998
+Mo   42  61.40 +- 0.05    61.99       -0.60      20.193      19.999
+Ag   47  48.66 +- 0.04    48.59       +0.06      25.481      25.514
+In   49  43.86 +- 0.05    44.38       -0.52      28.269      27.940
+
+Moseley:  sqrt(1/lambda_K) = sqrt(R) (Z - sigma_K)
+  slope a   = 3288.7 m^-0.5
+  intercept = -10602.1
+  R^2       = 0.998973
+  R         = (1.0816 +- 0.0058)e7 1/m
+  R_inf     = 1.0974e7 1/m  (CODATA 2022)
+  deviation = -1.44 %   (2.7 sigma)
+  sigma_K   = 3.22 +- 0.11
+
+Benchmark: feeding the four LITERATURE edge wavelengths through the same
+four-point fit gives R = 1.0836e+07 (-1.25 %) and sigma_K = 3.41. That is the
+best this four-foil experiment can return, because the fit extrapolates a
+narrow Z range (40-49) back to Z = sigma_K.

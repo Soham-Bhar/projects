@@ -1,9 +1,13 @@
 # Experimental Physics
 
 Laboratory experiments and simulation work from the experimental physics sequence at NUS.
-Experiments A to E are from **PC2193 Experimental Physics**; the SRIM simulation study is from
+Experiments A to E are from **PC2193 Experimental Physics**; everything below them is from
 **PC3193 Experimental Physics II**, as is everything added here from now on. Each report covers
 the measurement, the error analysis, and the comparison against theory.
+
+Most of the PC3193 reports are published with a companion note setting out where every quoted
+uncertainty comes from, including the formula, the partial derivatives used to propagate it, and
+a worked example.
 
 Alongside every report is the material it was built from: raw data, the spreadsheets the analysis
 was carried out in, the analysis scripts, and the figures. Several of these experiments were
@@ -18,6 +22,10 @@ numbers.
 | [Experiment D](reports_data_figures/XRay_diffraction/ExpD-x-ray-diffraction.pdf) | X-Ray Diffraction of Crystals | Lattice constants of LiF and KBr by Bragg diffraction, and Planck's constant from the Duane-Hunt relation | [4 workbooks, 8 scan and analysis figures](reports_data_figures/XRay_diffraction/) |
 | [Experiment E](reports_data_figures/magnetic_moments/ExpE-magnetic-moments.pdf) | Understanding Magnetic Moments | Torque on a current-carrying loop in a Helmholtz field, against coil current, turns, angle, sample current and diameter, with the Helmholtz constant compared to theory | [Raw data and modified-approach workbooks](reports_data_figures/magnetic_moments/) |
 | [Simulation](reports_data_figures/SRIM_simulations/SRIM_Lab_Report.pdf) | Interaction of Ions with Matter: Computer Simulations (PC3193) | Ion ranges, damage profiles and sputtering yields from Monte-Carlo binary collision simulations in SRIM | [25 simulation runs, 10 scripts, 51 figures](reports_data_figures/SRIM_simulations/) |
+| [X-Ray Characteristics](reports_data_figures/xray_characteristics/xray-characteristics.pdf) | X-Ray Characteristics and Interactions with Matter | Bragg spectra and the Duane-Hunt limit, then K-edge absorption across Ag, In and Mo tested against Moseley's law | [8 scripts, 6 plots, result tables, methods note](reports_data_figures/xray_characteristics/) |
+| [Plasma Physics](reports_data_figures/plasma_physics/report/plasma-paschen-curve.pdf) | The Paschen Curve | Breakdown voltage against pressure-distance product, fitted both linearly and by non-linear least squares, with the gauge offset calibrated separately | [Raw workbook, fitting scripts, 4 figures](reports_data_figures/plasma_physics/) |
+| [Zeeman Effect](reports_data_figures/zeeman_effect/zeeman-effect.pdf) | Zeeman Effect | Splitting of the cadmium red line in an applied magnetic field, with fringe identification and the Bohr magneton extracted from the splitting | [Raw workbook, 7 analysis scripts, apparatus photographs](reports_data_figures/zeeman_effect/) |
+| [Magnetostriction](reports_data_figures/magnetostriction/magnetostriction.pdf) | Magnetostriction with the Michelson Interferometer | Length change of ferromagnetic samples under an applied field, measured by counting interference fringes, with drift correction applied | [Raw workbook, fringe images, 3 result figures](reports_data_figures/magnetostriction/) |
 
 ## A note on Experiment E
 
@@ -45,6 +53,10 @@ reports_data_figures/
   XRay_diffraction/          report, 4 workbooks, 8 figures
   magnetic_moments/          report, raw data and analysis workbooks
   SRIM_simulations/          report, 10 scripts, 25 runs, 51 figures
+  xray_characteristics/      report, methods note, 8 scripts, 6 plots, sample traces
+  plasma_physics/            report, error note, fitting scripts, 4 figures
+  zeeman_effect/             report, error note, 7 scripts, figures and photographs
+  magnetostriction/          report, error note, fringe images, 3 result figures
 ```
 
 ### A note on the SRIM data

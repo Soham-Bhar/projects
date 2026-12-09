@@ -46,7 +46,7 @@ it ran on, the figures it produced, and the written report.
 ## [1.0] Abstract {#10-abstract}
 
 
-Six laboratory experiments and three computational studies. The emphasis throughout is on doing the numerical work by hand before
+Ten studies from the experimental physics sequence, three computational projects, and two in data and signal processing. The emphasis throughout is on doing the numerical work by hand before
 reaching for a library, and on meticulously handling uncertainty all the way through to the quoted final results.
 
 Two things distinguish this collection from a folder of submitted coursework. First, I have included some of the
@@ -61,8 +61,8 @@ Lastly, I have not included any of the work I did during my role as a research a
 <div><span class="k">Degree</span><span class="v">B.Sc. Physics, second major in Data Analytics</span></div>
 <div><span class="k">Institution</span><span class="v">National University of Singapore, NUS College</span></div>
 <div><span class="k">Expected</span><span class="v">May 2028</span></div>
-<div><span class="k">Reports</span><span class="v">8 documents, 129 pages</span></div>
-<div><span class="k">Repository</span><span class="v">384 files, MIT for code, CC BY-NC-ND for writing</span></div>
+<div><span class="k">Reports</span><span class="v">18 documents, 232 pages</span></div>
+<div><span class="k">Repository</span><span class="v">535 files, MIT for code, CC BY-NC-ND for writing</span></div>
 :::
 
 
@@ -117,6 +117,40 @@ classical analogue, and later reassembles as a quantum revival.
 :::
 
 ::: {.entry}
+### [Asteroid Deflection in the Earth-Moon System](projects/collisions-thermal-ablation/index.qmd)
+::: {.meta}
+[3.4] PC3246 Astrophysics I · Python, Jupyter, Typst
+:::
+Orbital requirements for deflecting an Earth-bound asteroid, set against the gravitational
+capture radius rather than Earth's physical disc. Two intervention mechanisms are compared
+against that envelope, including a slab model for thermal ablation and the recoil it produces.
+The deflected trajectory is then propagated through the Earth-Moon system, and the outcome
+mapped against encounter phase. Joint work with Christopher Julian Lee Yung.
+:::
+
+::: {.entry}
+### [IMU Characterisation and Dead Reckoning](projects/sensor-processing/index.qmd)
+::: {.meta}
+[3.5] Independent project · Python, NumPy, SciPy
+:::
+A consumer MEMS inertial sensor characterised with the overlapping Allan deviation, giving an
+angle random walk of 0.49 deg per root hour and a bias instability below 1.7 deg per hour.
+Those coefficients are then propagated through a strapdown dead-reckoning pipeline, which
+accumulates 26 m of position error in 60 s. The dominant term is not bias but attitude random
+walk, because a tilt of theta leaks g sin theta into the horizontal channel.
+:::
+
+::: {.entry}
+### [Diabetes Prediction](projects/data-science/index.qmd)
+::: {.meta}
+[3.6] DSA1101 Introduction to Data Science · R, Typst
+:::
+Cleaning a patient dataset, visualising it before modelling rather than after, then fitting and
+comparing several classification methods on like-for-like terms. The cleaning decisions are
+recorded rather than applied silently.
+:::
+
+::: {.entry}
 ### [Interaction of Ions with Matter](projects/experimental-physics/index.qmd)
 ::: {.meta}
 [3.3] PC3193 Experimental Physics II · SRIM, Python
@@ -133,8 +167,9 @@ can be regenerated from scratch.
 ## [4.0] Laboratory record {#40-laboratory-record}
 
 
-Five bench experiments from PC2193, each published with its raw data and the workbooks the
-analysis was carried out in.
+Nine bench experiments across PC2193 and PC3193, each published with its raw data and the
+workbooks or scripts the analysis was carried out in. The PC3193 reports carry a companion note
+setting out where every quoted uncertainty comes from.
 
 | Ref | Experiment | Measured quantity |
 |---|---|---|
@@ -143,6 +178,10 @@ analysis was carried out in.
 | [4.3] | [Hall Effect in Germanium](projects/experimental-physics/index.qmd) | Carrier concentration and mobility, n-type and p-type |
 | [4.4] | [X-Ray Diffraction](projects/experimental-physics/index.qmd) | Lattice constants of LiF and KBr, and Planck's constant |
 | [4.5] | [Magnetic Moments](projects/experimental-physics/index.qmd) | Torque in a Helmholtz field against five variables |
+| [4.6] | [X-Ray Characteristics](projects/experimental-physics/index.qmd) | Bragg spectra, the Duane-Hunt limit, and K-edges against Moseley's law |
+| [4.7] | [The Paschen Curve](projects/experimental-physics/index.qmd) | Breakdown voltage against pressure-distance product |
+| [4.8] | [Zeeman Effect](projects/experimental-physics/index.qmd) | Splitting of the cadmium red line, and the Bohr magneton |
+| [4.9] | [Magnetostriction](projects/experimental-physics/index.qmd) | Length change under an applied field, by interference fringe counting |
 
 
 
