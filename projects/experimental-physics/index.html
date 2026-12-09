@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -38,14 +38,15 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="../../">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ecf344317f327f851264e1037ae5e1b5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ef54510a32e0fc314773be5f6e6ad794.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-5ed77a1d6fcac1cadb5f324e93f44619.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-2de954b16b96edbc48f4cd22de9f86d4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -81,19 +82,18 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../../styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Soham Bhar</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -102,18 +102,44 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Home</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../projects/quadruple-pendulum/index.html"> 
-<span class="menu-text">Quadruple Pendulum</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-computational" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Computational</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-computational">    
+        <li>
+    <a class="dropdown-item" href="../../projects/quadruple-pendulum/index.html">
+ <span class="dropdown-text">Driven Quadruple Pendulum</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../projects/quantum-bouncer/index.html"> 
-<span class="menu-text">Quantum Bouncer</span></a>
+        <li>
+    <a class="dropdown-item" href="../../projects/quantum-bouncer/index.html">
+ <span class="dropdown-text">Quantum Bouncer</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/collisions-thermal-ablation/index.html">
+ <span class="dropdown-text">Asteroid Deflection</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link active" href="../../projects/experimental-physics/index.html" aria-current="page"> 
 <span class="menu-text">Experimental Physics</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-and-signals" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Data and Signals</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-data-and-signals">    
+        <li>
+    <a class="dropdown-item" href="../../projects/data-science/index.html">
+ <span class="dropdown-text">Diabetes Prediction</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/sensor-processing/index.html">
+ <span class="dropdown-text">IMU Characterisation</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -125,6 +151,7 @@ ul.task-list li input[type="checkbox"] {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -133,7 +160,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -151,14 +178,15 @@ ul.task-list li input[type="checkbox"] {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
 
 
 
 
 <section id="experimental-physics" class="level1">
 <h1>Experimental Physics</h1>
-<p>Laboratory experiments and simulation work from the experimental physics sequence at NUS. Experiments A to E are from <strong>PC2193 Experimental Physics</strong>; the SRIM simulation study is from <strong>PC3193 Experimental Physics II</strong>, as is everything added here from now on. Each report covers the measurement, the error analysis, and the comparison against theory.</p>
+<p>Laboratory experiments and simulation work from the experimental physics sequence at NUS. Experiments A to E are from <strong>PC2193 Experimental Physics</strong>; everything below them is from <strong>PC3193 Experimental Physics II</strong>, as is everything added here from now on. Each report covers the measurement, the error analysis, and the comparison against theory.</p>
+<p>Most of the PC3193 reports are published with a companion note setting out where every quoted uncertainty comes from, including the formula, the partial derivatives used to propagate it, and a worked example.</p>
 <p>Alongside every report is the material it was built from: raw data, the spreadsheets the analysis was carried out in, the analysis scripts, and the figures. Several of these experiments were analysed entirely in Excel, so the workbooks contain the plots and the fitting as well as the numbers.</p>
 <table class="caption-top table">
 <thead>
@@ -206,6 +234,30 @@ ul.task-list li input[type="checkbox"] {
 <td>Ion ranges, damage profiles and sputtering yields from Monte-Carlo binary collision simulations in SRIM</td>
 <td><a href="reports_data_figures/SRIM_simulations/">25 simulation runs, 10 scripts, 51 figures</a></td>
 </tr>
+<tr class="odd">
+<td><a href="reports_data_figures/xray_characteristics/xray-characteristics.pdf">X-Ray Characteristics</a></td>
+<td>X-Ray Characteristics and Interactions with Matter</td>
+<td>Bragg spectra and the Duane-Hunt limit, then K-edge absorption across Ag, In and Mo tested against Moseley’s law</td>
+<td><a href="reports_data_figures/xray_characteristics/">8 scripts, 6 plots, result tables, methods note</a></td>
+</tr>
+<tr class="even">
+<td><a href="reports_data_figures/plasma_physics/report/plasma-paschen-curve.pdf">Plasma Physics</a></td>
+<td>The Paschen Curve</td>
+<td>Breakdown voltage against pressure-distance product, fitted both linearly and by non-linear least squares, with the gauge offset calibrated separately</td>
+<td><a href="reports_data_figures/plasma_physics/">Raw workbook, fitting scripts, 4 figures</a></td>
+</tr>
+<tr class="odd">
+<td><a href="reports_data_figures/zeeman_effect/zeeman-effect.pdf">Zeeman Effect</a></td>
+<td>Zeeman Effect</td>
+<td>Splitting of the cadmium red line in an applied magnetic field, with fringe identification and the Bohr magneton extracted from the splitting</td>
+<td><a href="reports_data_figures/zeeman_effect/">Raw workbook, 7 analysis scripts, apparatus photographs</a></td>
+</tr>
+<tr class="even">
+<td><a href="reports_data_figures/magnetostriction/magnetostriction.pdf">Magnetostriction</a></td>
+<td>Magnetostriction with the Michelson Interferometer</td>
+<td>Length change of ferromagnetic samples under an applied field, measured by counting interference fringes, with drift correction applied</td>
+<td><a href="reports_data_figures/magnetostriction/">Raw workbook, fringe images, 3 result figures</a></td>
+</tr>
 </tbody>
 </table>
 <section id="a-note-on-experiment-e" class="level2">
@@ -225,7 +277,11 @@ ul.task-list li input[type="checkbox"] {
   hall_effect/               report, 14 CSV runs in exp1/ exp2/ exp3/
   XRay_diffraction/          report, 4 workbooks, 8 figures
   magnetic_moments/          report, raw data and analysis workbooks
-  SRIM_simulations/          report, 10 scripts, 25 runs, 51 figures</code></pre>
+  SRIM_simulations/          report, 10 scripts, 25 runs, 51 figures
+  xray_characteristics/      report, methods note, 8 scripts, 6 plots, sample traces
+  plasma_physics/            report, error note, fitting scripts, 4 figures
+  zeeman_effect/             report, error note, 7 scripts, figures and photographs
+  magnetostriction/          report, error note, fringe images, 3 result figures</code></pre>
 <section id="a-note-on-the-srim-data" class="level3">
 <h3 class="anchored" data-anchor-id="a-note-on-the-srim-data">A note on the SRIM data</h3>
 <p>SRIM writes a per-ion record of every collision, and for these runs those records came to several gigabytes. What is committed here is the reproducible subset: the <code>TRIM.IN</code> input deck for every run, the compact summary outputs SRIM produces alongside them (<code>TDATA</code>, <code>RANGE</code>, <code>RANGE_3D</code>, <code>IONIZ</code>, <code>PHONON</code>, <code>VACANCY</code>, <code>E2RECOIL</code>, <code>LATERAL</code>, <code>NOVAC</code>), the scripts that drive the runs and build the plots, and the figures used in the report. The bulk per-ion dumps (<code>SPUTTER</code>, <code>COLLISON</code>, <code>EXYZ</code>) are not included, since SRIM regenerates them from the input decks.</p>
@@ -320,7 +376,8 @@ ul.task-list li input[type="checkbox"] {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -329,8 +386,69 @@ ul.task-list li input[type="checkbox"] {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -344,6 +462,7 @@ ul.task-list li input[type="checkbox"] {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -506,44 +625,54 @@ ul.task-list li input[type="checkbox"] {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -641,6 +770,9 @@ ul.task-list li input[type="checkbox"] {
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <footer class="footer">

@@ -1,129 +1,66 @@
 [
   {
-    "objectID": "projects/quantum-bouncer/index.html",
-    "href": "projects/quantum-bouncer/index.html",
-    "title": "Quantum Bouncer",
+    "objectID": "projects/sensor-processing/index.html",
+    "href": "projects/sensor-processing/index.html",
+    "title": "Characterising a phone IMU, and showing why attitude error is the binding constraint",
     "section": "",
-    "text": "Time evolution of a quantum particle bouncing in a uniform gravitational field. Submitted for PC2130 Quantum Mechanics 1.\nRead the report (PDF)\n\n\nThe “quantum bouncer” is a particle in a linear gravitational potential above a hard floor. It is one of the few systems with an exact analytic solution in terms of Airy functions, which makes it a clean setting to watch genuinely non-classical behaviour: a wave packet that spreads, collapses, and then periodically reassembles itself.\n\n\n\n\nEnergy eigenvalues obtained from the zeros of the Airy function, with the eigenstates normalised numerically.\nAn initial Gaussian wave packet decomposed onto that eigenbasis.\nTime evolution by applying the phase factor of each eigenstate and resumming, so the propagation is exact rather than a finite-difference approximation.\nNumPy for the array operations, SciPy for numerical integration and the Airy special functions, Matplotlib for the visualisation.\n\n\n\n\nThe packet initially behaves like a classical bouncing ball, then decoheres into an interference pattern with no classical analogue, and later undergoes quantum revivals, reassembling close to its original shape after a characteristic revival time.\n\n\n\ncode/quantum_bouncer.py                simulation and plotting\nreport/quantum-bouncer.pdf             compiled report\n\n\n\npip install numpy scipy matplotlib\npython code/quantum_bouncer.py\n\nCode: MIT. Report and figures: CC BY-NC-ND 4.0. See DISCLAIMER.md."
+    "text": "Soham Bhar\nMethod note: Allan deviation\nA consumer MEMS IMU is characterised with the overlapping Allan deviation, and the measured coefficients are then propagated through a strapdown dead-reckoning pipeline to show, quantitatively, which error source dominates at which timescale.\nLead with this: my phone’s gyroscope has an angle random walk of 0.49 deg/√h and a bias instability below 1.7 deg/h, and with those numbers dead reckoning accumulates 26 m of position error in 60 seconds — dominated not by bias but by the random walk in attitude, because a tilt of θ leaks g·θ of gravity into the horizontal channel.\n\n\n\n\n\n\n\n\n\n\nDevice\nOnePlus CPH2691, Android 16\n\n\nIMU\nTDK-InvenSense ICM-456xx (accel + gyro, one package)\n\n\nLogger\nphyphox, accelerometer (with g) + gyroscope, one experiment\n\n\nRecorded\n2026-10-25, 01:44 → 08:30 (+08:00), stationary, airplane mode, plugged in\n\n\nRaw\n6.76 h, 365 046 samples/sensor, 15.00 Hz measured\n\n\nAnalysed\nt ∈ [60, 24330] s → 364 050 samples, τ_max = T/9 = 2697 s\n\n\n\nRate was chosen deliberately: phyphox buffers in RAM and the developers warn it is unsuited to long runs, so 15 Hz for 6.7 h was traded against 400 Hz for minutes. Allan deviation is a function of averaging time, not sampling rate — the rate only sets how short a τ is reachable.\nMeasured |f| = 9.74848 m/s² against 9.7807 for Singapore: a ~0.33 % scale error. Irrelevant to Allan variance, which sees only fluctuations, but it is subtracted explicitly in Stage 2.\n\n\n\nOverlapping Allan deviation, 99 log-spaced segment lengths, m = 1 … 40 450.\n\n\n\n\n\nchannel\nARW [deg/√h]\nbias instability [deg/h]\nτ_opt\n\n\n\n\nx\n0.486 ± 11 %\n&lt; 1.65\nnot resolved\n\n\ny\n0.657 ± 7 %\n&lt; 2.23\nnot resolved\n\n\nz\n0.885\n&lt; 0.92\nnot resolved\n\n\n\n\n\n\n\n\n\nchannel\nbias instability [mGal]\nτ_opt\nVRW\n\n\n\n\nx\n46.1 ± 25 %\n605 s\nnot determined\n\n\ny\n69.6 ± 9 %\n11 s\nnot determined\n\n\nz\n&lt; 180.3\nnot resolved\nnot determined\n\n\n\nUncertainties are the spread across four non-overlapping blocks of the record, which includes real non-stationarity rather than assuming the process is stationary. Entries marked “not determined” are exactly that — no region of the required slope was found, so no number is quoted.\n\n\n\n\n269 independent 60 s runs, each preceded by a 30 s static alignment (initial attitude from gravity, gyro bias from the window mean). Attitude is propagated by composing one quaternion per timestep; specific force is rotated into the navigation frame and gravity subtracted before double integration.\nError budget at t = 60 s, using the Stage 1 coefficients:\n\n\n\nterm\ncontribution\n\n\n\n\ngyro ARW, g·N·t^2.5/√20\n10.16 m\n\n\ngyro bias, g·ε·t³/6\n3.31 m\n\n\naccel bias, b·t²/2\n1.03 m\n\n\naccel VRW, K·t^1.5/√3\n0.20 m\n\n\nRSS of the four\n10.74 m\n\n\nmeasured RMS\n25.65 m\n\n\n\nBias crossover at t = 18.5 s: below it the accelerometer dominates, above it the gyroscope does, and it keeps winning because t³ beats t².\n\n\n\nThe gyroscope has no bias-instability floor. All three axes are still falling at τ = 2697 s. The gyro means are 0.45–2.0 deg/h, against ~2000 deg/h for an uncalibrated consumer MEMS part — Android’s runtime bias correction is active, and a bias estimator is a high-pass filter, so it removes exactly the drift that would make the curve turn up. Only upper bounds are quoted. x and y are flattening by the end (slopes −0.16 and −0.06), so their minimum is probably just beyond the measured range.\nτ = 1 s is not in the white-noise region, and the standard read-off fails. The clean τ^−1/2 band is at 30–300 s. Reading σ at τ = 1 s gives 5.77e-5 rad/√s; fitting the clean band and extrapolating gives 1.385e-4 — a factor of 2.4. Always fit the region, never read the point.\nThe five-process IEEE model does not describe this sensor below ~10 s. Local slope there is ≈ −0.27, flatter than white noise, which is the signature of correlated samples — consistent with sensor-hub filtering and with the 1212 duplicate timestamps in the log. An unrestricted NNLS fit is dragged 3.9× off; restricted to τ &gt; 10 s it reproduces the region fit. The disagreement between the two extraction routes is the evidence.\nDead reckoning is dominated by angle random walk, not bias. Android suppresses the bias but cannot suppress white noise, so the t^2.5 term wins. This is specific to a calibrated consumer part and inverts the usual expectation.\nThe environment is visible in the data. Accel x shows a 18.2-minute cycle with a harmonic series (16×, 12.6×, 8.8× above baseline) — almost certainly the room’s air-conditioning thermostat, coupling in as tilt. It appears on the horizontal axis and not the vertical, which is what a tilt would do.\nThe gyroscope cannot detect Earth’s rotation. Earth rate is 7.29e-5 rad/s; the gyro LSB is 1.33e-4 rad/s. Earth’s rotation is 0.55 of one count. A navigation-grade gyro detects it easily — that is what gyrocompassing is.\n\n\n\nAn accelerometer measures specific force, f = a − g: one equation, two unknowns. Recovering g requires knowing a independently, which is why gravimetry needs GNSS, and why the IMU must be characterised statically rather than in motion — on a moving platform sensor error and real motion are not separable, which is the identifiability problem at the heart of the field.\nAttitude error does not hurt directly. It hurts because a tilt θ leaks g·sinθ ≈ gθ into the horizontal channel:\n\n\n\nattitude error\nleaked acceleration\n\n\n\n\n1 µrad\n0.98 mGal\n\n\n3.2e-4 rad (this gyro after 60 s)\n314 mGal\n\n\n\nAgainst a 1 mGal target. Three independent showstoppers for doing gravimetry with this hardware, each one line of arithmetic:\n\naccel bias instability 46–180 mGal against a 1 mGal target — 2 orders short\n1 mGal needs attitude to 1 µrad; this gyro reaches that in well under a second\nthe Eötvös term at 10 m/s east is ~146 mGal, and correcting it to 1 mGal needs east velocity to 7 cm/s; phone GNSS gives ~1 m/s\n\n\n\n\n\n\n\n\n\n\n\ncheck\nresult\n\n\n\n\noverlapping vs non-overlapping estimator\nagree to 1.2 % median (1 s &lt; τ &lt; 200 s)\n\n\nquaternion algebra vs scipy.spatial.transform\n2e-16 over 400 random rotations\n\n\ngyro-ARW position constant derived and simulated\nexact 1/√20 = 0.22361 vs 0.2248 measured\n\n\naccel-VRW constant simulated\ntextbook 1/√3 = 0.5774 vs 0.57546 measured\n\n\ntrim window justified by block test\nfirst block z = −0.09, −0.61, −0.61 vs other eight\n\n\nedf ≈ 1.5N/m verified\n200 realisations, good to 8 % over four decades\n\n\n\nNot yet done: a synthetic test suite with known noise coefficients (white, rate random walk, and a composite with closed-form τ_opt). The estimator is cross-checked against an independent implementation but its absolute scale has not been verified against a signal of known ARW. That is the honest gap.\n\n\n\n\nThe record was not temperature controlled, and the HVAC cycle is measurable in the data.\nThis characterises the MEMS element plus Android’s calibration pipeline, not the bare sensor. phyphox exposes an uncalibrated magnetometer but not an uncalibrated gyroscope, so this cannot be bypassed.\nOnly one sampling rate. Everything below τ ≈ 0.13 s is unresolved, and 15 Hz is blind above 7.5 Hz, so out-of-band vibration may be aliasing into the measurement band. A 15-minute 200 Hz log would settle both.\nLarge-τ points have few independent clusters; fractional uncertainty reaches 19 % at τ = T/9, which is why the sweep stops there.\nAccelerometer VRW is not determined — there is no clean τ^−1/2 region.\nStage 2 assumes perfect bias removal at alignment. With a 30 s window the bias estimate has uncertainty 8.1e-6 rad/s, comparable to the sensor’s own bias instability, so part of the measured drift is the alignment procedure.\n\n\n\n\ndata.xlsx                         raw phyphox export (accel, gyro, metadata)\nsrc/allan_plot.py                 Allan deviation; plain figure\nsrc/extract.py                    coefficient extraction; annotated figure\nsrc/dead_reckon.py                strapdown dead reckoning, ensemble, error growth\nfigures/allan_deviation.png       measured curves only, no fitted lines\nfigures/allan_deviation_fitted.png  same, with slope-fixed fits over detected bands\nfigures/dead_reckoning_growth.png   error growth vs the four analytic laws\nfigures/allan_{accel,gyro}.csv    tabulated sigma(tau)\nnotes/                            working notes, protocol, dataset triage\nReproduce with python src/allan_plot.py, then src/extract.py, then src/dead_reckon.py. Requires numpy, scipy, pandas, matplotlib, openpyxl."
   },
   {
-    "objectID": "projects/quantum-bouncer/index.html#the-problem",
-    "href": "projects/quantum-bouncer/index.html#the-problem",
-    "title": "Quantum Bouncer",
+    "objectID": "projects/sensor-processing/index.html#setup",
+    "href": "projects/sensor-processing/index.html#setup",
+    "title": "Characterising a phone IMU, and showing why attitude error is the binding constraint",
     "section": "",
-    "text": "The “quantum bouncer” is a particle in a linear gravitational potential above a hard floor. It is one of the few systems with an exact analytic solution in terms of Airy functions, which makes it a clean setting to watch genuinely non-classical behaviour: a wave packet that spreads, collapses, and then periodically reassembles itself."
+    "text": "Device\nOnePlus CPH2691, Android 16\n\n\nIMU\nTDK-InvenSense ICM-456xx (accel + gyro, one package)\n\n\nLogger\nphyphox, accelerometer (with g) + gyroscope, one experiment\n\n\nRecorded\n2026-10-25, 01:44 → 08:30 (+08:00), stationary, airplane mode, plugged in\n\n\nRaw\n6.76 h, 365 046 samples/sensor, 15.00 Hz measured\n\n\nAnalysed\nt ∈ [60, 24330] s → 364 050 samples, τ_max = T/9 = 2697 s\n\n\n\nRate was chosen deliberately: phyphox buffers in RAM and the developers warn it is unsuited to long runs, so 15 Hz for 6.7 h was traded against 400 Hz for minutes. Allan deviation is a function of averaging time, not sampling rate — the rate only sets how short a τ is reachable.\nMeasured |f| = 9.74848 m/s² against 9.7807 for Singapore: a ~0.33 % scale error. Irrelevant to Allan variance, which sees only fluctuations, but it is subtracted explicitly in Stage 2."
   },
   {
-    "objectID": "projects/quantum-bouncer/index.html#method",
-    "href": "projects/quantum-bouncer/index.html#method",
-    "title": "Quantum Bouncer",
+    "objectID": "projects/sensor-processing/index.html#stage-1-noise-characterisation",
+    "href": "projects/sensor-processing/index.html#stage-1-noise-characterisation",
+    "title": "Characterising a phone IMU, and showing why attitude error is the binding constraint",
     "section": "",
-    "text": "Energy eigenvalues obtained from the zeros of the Airy function, with the eigenstates normalised numerically.\nAn initial Gaussian wave packet decomposed onto that eigenbasis.\nTime evolution by applying the phase factor of each eigenstate and resumming, so the propagation is exact rather than a finite-difference approximation.\nNumPy for the array operations, SciPy for numerical integration and the Airy special functions, Matplotlib for the visualisation."
+    "text": "Overlapping Allan deviation, 99 log-spaced segment lengths, m = 1 … 40 450.\n\n\n\n\n\nchannel\nARW [deg/√h]\nbias instability [deg/h]\nτ_opt\n\n\n\n\nx\n0.486 ± 11 %\n&lt; 1.65\nnot resolved\n\n\ny\n0.657 ± 7 %\n&lt; 2.23\nnot resolved\n\n\nz\n0.885\n&lt; 0.92\nnot resolved\n\n\n\n\n\n\n\n\n\nchannel\nbias instability [mGal]\nτ_opt\nVRW\n\n\n\n\nx\n46.1 ± 25 %\n605 s\nnot determined\n\n\ny\n69.6 ± 9 %\n11 s\nnot determined\n\n\nz\n&lt; 180.3\nnot resolved\nnot determined\n\n\n\nUncertainties are the spread across four non-overlapping blocks of the record, which includes real non-stationarity rather than assuming the process is stationary. Entries marked “not determined” are exactly that — no region of the required slope was found, so no number is quoted."
   },
   {
-    "objectID": "projects/quantum-bouncer/index.html#what-it-shows",
-    "href": "projects/quantum-bouncer/index.html#what-it-shows",
-    "title": "Quantum Bouncer",
+    "objectID": "projects/sensor-processing/index.html#stage-2-dead-reckoning",
+    "href": "projects/sensor-processing/index.html#stage-2-dead-reckoning",
+    "title": "Characterising a phone IMU, and showing why attitude error is the binding constraint",
     "section": "",
-    "text": "The packet initially behaves like a classical bouncing ball, then decoheres into an interference pattern with no classical analogue, and later undergoes quantum revivals, reassembling close to its original shape after a characteristic revival time."
+    "text": "269 independent 60 s runs, each preceded by a 30 s static alignment (initial attitude from gravity, gyro bias from the window mean). Attitude is propagated by composing one quaternion per timestep; specific force is rotated into the navigation frame and gravity subtracted before double integration.\nError budget at t = 60 s, using the Stage 1 coefficients:\n\n\n\nterm\ncontribution\n\n\n\n\ngyro ARW, g·N·t^2.5/√20\n10.16 m\n\n\ngyro bias, g·ε·t³/6\n3.31 m\n\n\naccel bias, b·t²/2\n1.03 m\n\n\naccel VRW, K·t^1.5/√3\n0.20 m\n\n\nRSS of the four\n10.74 m\n\n\nmeasured RMS\n25.65 m\n\n\n\nBias crossover at t = 18.5 s: below it the accelerometer dominates, above it the gyroscope does, and it keeps winning because t³ beats t²."
   },
   {
-    "objectID": "projects/quantum-bouncer/index.html#contents",
-    "href": "projects/quantum-bouncer/index.html#contents",
-    "title": "Quantum Bouncer",
+    "objectID": "projects/sensor-processing/index.html#findings",
+    "href": "projects/sensor-processing/index.html#findings",
+    "title": "Characterising a phone IMU, and showing why attitude error is the binding constraint",
     "section": "",
-    "text": "code/quantum_bouncer.py                simulation and plotting\nreport/quantum-bouncer.pdf             compiled report"
+    "text": "The gyroscope has no bias-instability floor. All three axes are still falling at τ = 2697 s. The gyro means are 0.45–2.0 deg/h, against ~2000 deg/h for an uncalibrated consumer MEMS part — Android’s runtime bias correction is active, and a bias estimator is a high-pass filter, so it removes exactly the drift that would make the curve turn up. Only upper bounds are quoted. x and y are flattening by the end (slopes −0.16 and −0.06), so their minimum is probably just beyond the measured range.\nτ = 1 s is not in the white-noise region, and the standard read-off fails. The clean τ^−1/2 band is at 30–300 s. Reading σ at τ = 1 s gives 5.77e-5 rad/√s; fitting the clean band and extrapolating gives 1.385e-4 — a factor of 2.4. Always fit the region, never read the point.\nThe five-process IEEE model does not describe this sensor below ~10 s. Local slope there is ≈ −0.27, flatter than white noise, which is the signature of correlated samples — consistent with sensor-hub filtering and with the 1212 duplicate timestamps in the log. An unrestricted NNLS fit is dragged 3.9× off; restricted to τ &gt; 10 s it reproduces the region fit. The disagreement between the two extraction routes is the evidence.\nDead reckoning is dominated by angle random walk, not bias. Android suppresses the bias but cannot suppress white noise, so the t^2.5 term wins. This is specific to a calibrated consumer part and inverts the usual expectation.\nThe environment is visible in the data. Accel x shows a 18.2-minute cycle with a harmonic series (16×, 12.6×, 8.8× above baseline) — almost certainly the room’s air-conditioning thermostat, coupling in as tilt. It appears on the horizontal axis and not the vertical, which is what a tilt would do.\nThe gyroscope cannot detect Earth’s rotation. Earth rate is 7.29e-5 rad/s; the gyro LSB is 1.33e-4 rad/s. Earth’s rotation is 0.55 of one count. A navigation-grade gyro detects it easily — that is what gyrocompassing is."
   },
   {
-    "objectID": "projects/quantum-bouncer/index.html#running-it",
-    "href": "projects/quantum-bouncer/index.html#running-it",
-    "title": "Quantum Bouncer",
+    "objectID": "projects/sensor-processing/index.html#why-this-matters-for-moving-base-gravimetry",
+    "href": "projects/sensor-processing/index.html#why-this-matters-for-moving-base-gravimetry",
+    "title": "Characterising a phone IMU, and showing why attitude error is the binding constraint",
     "section": "",
-    "text": "pip install numpy scipy matplotlib\npython code/quantum_bouncer.py\n\nCode: MIT. Report and figures: CC BY-NC-ND 4.0. See DISCLAIMER.md."
+    "text": "An accelerometer measures specific force, f = a − g: one equation, two unknowns. Recovering g requires knowing a independently, which is why gravimetry needs GNSS, and why the IMU must be characterised statically rather than in motion — on a moving platform sensor error and real motion are not separable, which is the identifiability problem at the heart of the field.\nAttitude error does not hurt directly. It hurts because a tilt θ leaks g·sinθ ≈ gθ into the horizontal channel:\n\n\n\nattitude error\nleaked acceleration\n\n\n\n\n1 µrad\n0.98 mGal\n\n\n3.2e-4 rad (this gyro after 60 s)\n314 mGal\n\n\n\nAgainst a 1 mGal target. Three independent showstoppers for doing gravimetry with this hardware, each one line of arithmetic:\n\naccel bias instability 46–180 mGal against a 1 mGal target — 2 orders short\n1 mGal needs attitude to 1 µrad; this gyro reaches that in well under a second\nthe Eötvös term at 10 m/s east is ~146 mGal, and correcting it to 1 mGal needs east velocity to 7 cm/s; phone GNSS gives ~1 m/s"
   },
   {
-    "objectID": "projects/experimental-physics/index.html",
-    "href": "projects/experimental-physics/index.html",
-    "title": "Experimental Physics",
+    "objectID": "projects/sensor-processing/index.html#validation",
+    "href": "projects/sensor-processing/index.html#validation",
+    "title": "Characterising a phone IMU, and showing why attitude error is the binding constraint",
     "section": "",
-    "text": "Laboratory experiments and simulation work from the experimental physics sequence at NUS. Experiments A to E are from PC2193 Experimental Physics; the SRIM simulation study is from PC3193 Experimental Physics II, as is everything added here from now on. Each report covers the measurement, the error analysis, and the comparison against theory.\nAlongside every report is the material it was built from: raw data, the spreadsheets the analysis was carried out in, the analysis scripts, and the figures. Several of these experiments were analysed entirely in Excel, so the workbooks contain the plots and the fitting as well as the numbers.\n\n\n\nReport\nExperiment\nWhat was measured\nSupporting material\n\n\n\n\nExperiment A\nElectron Spin Resonance\nThe g-factor of a free radical, via resonant microwave absorption in a uniform magnetic field\nData and analysis workbook\n\n\nExperiment B\nPropagation of Laser Light: Gaussian Beam Optics\nBeam waist, Rayleigh range and beam quality factor, from transverse intensity profiles fitted to the Gaussian beam propagation model\nRaw data, 4 Python scripts, apparatus photographs\n\n\nExperiment C\nHall Effect in n- and p-type Germanium\nCarrier concentration, mobility and Hall coefficient, confirming the sign reversal of the Hall voltage between carrier types\n14 CSV runs across three sub-experiments\n\n\nExperiment D\nX-Ray Diffraction of Crystals\nLattice constants of LiF and KBr by Bragg diffraction, and Planck’s constant from the Duane-Hunt relation\n4 workbooks, 8 scan and analysis figures\n\n\nExperiment E\nUnderstanding Magnetic Moments\nTorque on a current-carrying loop in a Helmholtz field, against coil current, turns, angle, sample current and diameter, with the Helmholtz constant compared to theory\nRaw data and modified-approach workbooks\n\n\nSimulation\nInteraction of Ions with Matter: Computer Simulations (PC3193)\nIon ranges, damage profiles and sputtering yields from Monte-Carlo binary collision simulations in SRIM\n25 simulation runs, 10 scripts, 51 figures\n\n\n\n\n\nAarav Bindawala was my lab partner and part of the data collection was done together. All analysis, discussion, interpretations and conclusions are independently my own.\n\n\n\nEach experiment follows the same structure: characterise the apparatus, take measurements across a controlled parameter, propagate uncertainties through to the derived quantity, and compare the result against the accepted value with a stated error budget. The reports show the fitting procedure and the reasoning behind each source of uncertainty, not just the final number.\nThe SRIM work is the exception, being simulation rather than bench measurement. It follows the same discipline in a different setting: the input decks (TRIM.IN) that define every run are included, so any result in the report can be reproduced from scratch.\n\n\n\nreports_data_figures/\n  electron_spin_resonance/   report, data and analysis workbook\n  gaussian_beam_optics/      report, raw data, Python scripts, apparatus photographs\n  hall_effect/               report, 14 CSV runs in exp1/ exp2/ exp3/\n  XRay_diffraction/          report, 4 workbooks, 8 figures\n  magnetic_moments/          report, raw data and analysis workbooks\n  SRIM_simulations/          report, 10 scripts, 25 runs, 51 figures\n\n\nSRIM writes a per-ion record of every collision, and for these runs those records came to several gigabytes. What is committed here is the reproducible subset: the TRIM.IN input deck for every run, the compact summary outputs SRIM produces alongside them (TDATA, RANGE, RANGE_3D, IONIZ, PHONON, VACANCY, E2RECOIL, LATERAL, NOVAC), the scripts that drive the runs and build the plots, and the figures used in the report. The bulk per-ion dumps (SPUTTER, COLLISON, EXYZ) are not included, since SRIM regenerates them from the input decks.\n\n\n\n\nThese are my own graded submissions, published as a portfolio. They are not licensed for reuse and are not a study aid for anyone currently taking PC2193 or PC3193. Read DISCLAIMER.md first.\n\nReports and figures: CC BY-NC-ND 4.0. Code and scripts: MIT."
+    "text": "check\nresult\n\n\n\n\noverlapping vs non-overlapping estimator\nagree to 1.2 % median (1 s &lt; τ &lt; 200 s)\n\n\nquaternion algebra vs scipy.spatial.transform\n2e-16 over 400 random rotations\n\n\ngyro-ARW position constant derived and simulated\nexact 1/√20 = 0.22361 vs 0.2248 measured\n\n\naccel-VRW constant simulated\ntextbook 1/√3 = 0.5774 vs 0.57546 measured\n\n\ntrim window justified by block test\nfirst block z = −0.09, −0.61, −0.61 vs other eight\n\n\nedf ≈ 1.5N/m verified\n200 realisations, good to 8 % over four decades\n\n\n\nNot yet done: a synthetic test suite with known noise coefficients (white, rate random walk, and a composite with closed-form τ_opt). The estimator is cross-checked against an independent implementation but its absolute scale has not been verified against a signal of known ARW. That is the honest gap."
   },
   {
-    "objectID": "projects/experimental-physics/index.html#a-note-on-experiment-e",
-    "href": "projects/experimental-physics/index.html#a-note-on-experiment-e",
-    "title": "Experimental Physics",
+    "objectID": "projects/sensor-processing/index.html#limitations",
+    "href": "projects/sensor-processing/index.html#limitations",
+    "title": "Characterising a phone IMU, and showing why attitude error is the binding constraint",
     "section": "",
-    "text": "Aarav Bindawala was my lab partner and part of the data collection was done together. All analysis, discussion, interpretations and conclusions are independently my own."
+    "text": "The record was not temperature controlled, and the HVAC cycle is measurable in the data.\nThis characterises the MEMS element plus Android’s calibration pipeline, not the bare sensor. phyphox exposes an uncalibrated magnetometer but not an uncalibrated gyroscope, so this cannot be bypassed.\nOnly one sampling rate. Everything below τ ≈ 0.13 s is unresolved, and 15 Hz is blind above 7.5 Hz, so out-of-band vibration may be aliasing into the measurement band. A 15-minute 200 Hz log would settle both.\nLarge-τ points have few independent clusters; fractional uncertainty reaches 19 % at τ = T/9, which is why the sweep stops there.\nAccelerometer VRW is not determined — there is no clean τ^−1/2 region.\nStage 2 assumes perfect bias removal at alignment. With a 30 s window the bias estimate has uncertainty 8.1e-6 rad/s, comparable to the sensor’s own bias instability, so part of the measured drift is the alignment procedure."
   },
   {
-    "objectID": "projects/experimental-physics/index.html#approach",
-    "href": "projects/experimental-physics/index.html#approach",
-    "title": "Experimental Physics",
+    "objectID": "projects/sensor-processing/index.html#repository",
+    "href": "projects/sensor-processing/index.html#repository",
+    "title": "Characterising a phone IMU, and showing why attitude error is the binding constraint",
     "section": "",
-    "text": "Each experiment follows the same structure: characterise the apparatus, take measurements across a controlled parameter, propagate uncertainties through to the derived quantity, and compare the result against the accepted value with a stated error budget. The reports show the fitting procedure and the reasoning behind each source of uncertainty, not just the final number.\nThe SRIM work is the exception, being simulation rather than bench measurement. It follows the same discipline in a different setting: the input decks (TRIM.IN) that define every run are included, so any result in the report can be reproduced from scratch."
-  },
-  {
-    "objectID": "projects/experimental-physics/index.html#layout",
-    "href": "projects/experimental-physics/index.html#layout",
-    "title": "Experimental Physics",
-    "section": "",
-    "text": "reports_data_figures/\n  electron_spin_resonance/   report, data and analysis workbook\n  gaussian_beam_optics/      report, raw data, Python scripts, apparatus photographs\n  hall_effect/               report, 14 CSV runs in exp1/ exp2/ exp3/\n  XRay_diffraction/          report, 4 workbooks, 8 figures\n  magnetic_moments/          report, raw data and analysis workbooks\n  SRIM_simulations/          report, 10 scripts, 25 runs, 51 figures\n\n\nSRIM writes a per-ion record of every collision, and for these runs those records came to several gigabytes. What is committed here is the reproducible subset: the TRIM.IN input deck for every run, the compact summary outputs SRIM produces alongside them (TDATA, RANGE, RANGE_3D, IONIZ, PHONON, VACANCY, E2RECOIL, LATERAL, NOVAC), the scripts that drive the runs and build the plots, and the figures used in the report. The bulk per-ion dumps (SPUTTER, COLLISON, EXYZ) are not included, since SRIM regenerates them from the input decks."
-  },
-  {
-    "objectID": "projects/experimental-physics/index.html#a-note-on-these-reports",
-    "href": "projects/experimental-physics/index.html#a-note-on-these-reports",
-    "title": "Experimental Physics",
-    "section": "",
-    "text": "These are my own graded submissions, published as a portfolio. They are not licensed for reuse and are not a study aid for anyone currently taking PC2193 or PC3193. Read DISCLAIMER.md first.\n\nReports and figures: CC BY-NC-ND 4.0. Code and scripts: MIT."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Soham Bhar",
-    "section": "",
-    "text": "Physics · Data Analytics · National University of Singapore\n\nHi! I am an undergraduate student reading Physics with a second major in Data Analytics, and I am also a part of NUS College. I love Physics (both as a subject and as a challenge) and particularly love the applications of Physics in seemingly unrelated areas such as AI and financial markets. My current experimental work has been spread across various fields including both simulation work as well as lab-bench work.\nThis repository is the record of that work. Every project here ships the code, the data it ran on, the figures it produced, and the written report.\n\nRepository Reuse conditions Selected work"
-  },
-  {
-    "objectID": "index.html#10-abstract",
-    "href": "index.html#10-abstract",
-    "title": "Soham Bhar",
-    "section": "[1.0] Abstract",
-    "text": "[1.0] Abstract\nSix laboratory experiments and three computational studies. The emphasis throughout is on doing the numerical work by hand before reaching for a library, and on meticulously handling uncertainty all the way through to the quoted final results.\nTwo things distinguish this collection from a folder of submitted coursework. First, I have included some of the raw data. Spreadsheets, instrument exports, simulation input decks and so on. Second, the analysis that turned that data into each figure is included as well. A reader who doubts a number can follow it back to the measurement. That being said, I have deliberately excluded some data, scripts and results for the sake of brevity. For example, the XRD experiment alone had over 100 raw data files whereas my TRIM simulations had over 200 independent figures.\nLastly, I have not included any of the work I did during my role as a research assistant intern working in thin-film skyrmionic magnetic tunnel junction characterisation at A*STAR and NUS. This is because much of my group’s research is confidential, and unpublished (as is the status-quo in research groups).\n\n\nDegreeB.Sc. Physics, second major in Data Analytics\n\n\nInstitutionNational University of Singapore, NUS College\n\n\nExpectedMay 2028\n\n\nReports8 documents, 129 pages\n\n\nRepository384 files, MIT for code, CC BY-NC-ND for writing"
-  },
-  {
-    "objectID": "index.html#20-some-tools-used",
-    "href": "index.html#20-some-tools-used",
-    "title": "Soham Bhar",
-    "section": "[2.0] Some tools used",
-    "text": "[2.0] Some tools used\nHere are some tools/languages used in the work below.\nPython NumPy SciPy Matplotlib Jupyter MATLAB R Typst LaTeX Quarto Git SRIM / TRIM Excel\nNumerical methods. Fourth-order Runge-Kutta written from scratch, LU decomposition of a configuration-dependent mass matrix, eigenbasis decomposition against Airy functions, Monte-Carlo binary collision simulation, Poincaré sectioning, bifurcation mapping and Lyapunov divergence.\nExperimental methods. Resonance spectroscopy, beam profiling, Hall measurement across carrier types and temperature, Bragg diffraction, torsion dynamometry, and errors propagated to the quoted figure."
-  },
-  {
-    "objectID": "index.html#30-selected-work",
-    "href": "index.html#30-selected-work",
-    "title": "Soham Bhar",
-    "section": "[3.0] Selected work",
-    "text": "[3.0] Selected work\n\nDriven Quadruple Pendulum\n\n[3.1] PC3236 Computational Methods in Physics · Python, Jupyter, Typst\n\nFour coupled masses with no closed-form solution, numerically integrated with a hand-coded RK4 scheme at a fixed 1 ms step rather than a library solver, so the integration behaviour stays open to inspection. The 4x4 mass matrix is solved by LU decomposition at every stage. Validated against SciPy’s adaptive RK45 and agreeing to within one microradian over a 20 s trajectory, then characterised through Poincaré sections, bifurcation diagrams and Lyapunov divergence.\n\n\nQuantum Bouncer\n\n[3.2] PC2130 Quantum Mechanics 1 · Python\n\nA particle in a linear gravitational potential above a hard floor, one of the few systems with an exact solution in Airy functions. Energy eigenvalues taken from the zeros of the Airy function, a Gaussian packet decomposed onto that eigenbasis, and time evolution by resumming phase factors, so the propagation is exact rather than a finite-difference approximation. The packet spreads, decoheres into an interference pattern with no classical analogue, and later reassembles as a quantum revival.\n\n\nInteraction of Ions with Matter\n\n[3.3] PC3193 Experimental Physics II · SRIM, Python\n\nTwenty-five Monte-Carlo binary collision simulations of ion implantation, covering hydrogen, boron, argon and gold into beryllium, silicon and gallium arsenide across six orders of magnitude in energy. Ion ranges, damage profiles and sputtering yields extracted by scripted analysis. Every TRIM.IN input deck is published, so any figure in the report can be regenerated from scratch."
-  },
-  {
-    "objectID": "index.html#40-laboratory-record",
-    "href": "index.html#40-laboratory-record",
-    "title": "Soham Bhar",
-    "section": "[4.0] Laboratory record",
-    "text": "[4.0] Laboratory record\nFive bench experiments from PC2193, each published with its raw data and the workbooks the analysis was carried out in.\n\n\n\nRef\nExperiment\nMeasured quantity\n\n\n\n\n[4.1]\nElectron Spin Resonance\ng-factor of a free radical by resonant microwave absorption\n\n\n[4.2]\nGaussian Beam Optics\nBeam waist, Rayleigh range and beam quality factor\n\n\n[4.3]\nHall Effect in Germanium\nCarrier concentration and mobility, n-type and p-type\n\n\n[4.4]\nX-Ray Diffraction\nLattice constants of LiF and KBr, and Planck’s constant\n\n\n[4.5]\nMagnetic Moments\nTorque in a Helmholtz field against five variables"
-  },
-  {
-    "objectID": "index.html#50-reproducibility",
-    "href": "index.html#50-reproducibility",
-    "title": "Soham Bhar",
-    "section": "[5.0] Reproducibility",
-    "text": "[5.0] Reproducibility\nFourteen CSV runs sit behind the Hall effect report, including zero-field and zero-current controls. Four workbooks sit behind the X-ray diffraction analysis. Forty simulation input decks sit behind the SRIM study. The bulk per-ion collision dumps are not published, since SRIM regenerates them from the decks, but everything needed to do so is here.\nWhere the analysis was carried out in Excel, the workbook is published with its plots and fitting intact rather than reduced to a table of results."
-  },
-  {
-    "objectID": "index.html#60-terms",
-    "href": "index.html#60-terms",
-    "title": "Soham Bhar",
-    "section": "[6.0] Terms",
-    "text": "[6.0] Terms\nMany of these are graded submissions published as a portfolio: they are not a study aid, and reproducing any part of them as your own work is plagiarism.\nRead the reuse conditions before using anything here.\nWork from my research internship is excluded. That data and those results belong to the research group and are not mine to publish."
+    "text": "data.xlsx                         raw phyphox export (accel, gyro, metadata)\nsrc/allan_plot.py                 Allan deviation; plain figure\nsrc/extract.py                    coefficient extraction; annotated figure\nsrc/dead_reckon.py                strapdown dead reckoning, ensemble, error growth\nfigures/allan_deviation.png       measured curves only, no fitted lines\nfigures/allan_deviation_fitted.png  same, with slope-fixed fits over detected bands\nfigures/dead_reckoning_growth.png   error growth vs the four analytic laws\nfigures/allan_{accel,gyro}.csv    tabulated sigma(tau)\nnotes/                            working notes, protocol, dataset triage\nReproduce with python src/allan_plot.py, then src/extract.py, then src/dead_reckon.py. Requires numpy, scipy, pandas, matplotlib, openpyxl."
   },
   {
     "objectID": "projects/quadruple-pendulum/index.html",
@@ -166,5 +103,215 @@
     "title": "Driven Quadruple Pendulum",
     "section": "",
     "text": "pip install numpy scipy matplotlib\njupyter lab code/quadruple_pendulum.ipynb\n\nCode: MIT. Report and figures: CC BY-NC-ND 4.0. See DISCLAIMER.md."
+  },
+  {
+    "objectID": "projects/data-science/index.html",
+    "href": "projects/data-science/index.html",
+    "title": "Diabetes Prediction: Cleaning, Visualisation and Classification",
+    "section": "",
+    "text": "Cleaning a patient dataset, visualising it, and comparing classification methods for predicting diabetes status. Submitted for DSA1101 Introduction to Data Science.\nRead the report (PDF)\n\n\n\nExploratory plots\n\n\n\n\nA dataset of patient records with a mix of quantitative and categorical input variables, and a binary diabetes outcome. The work is the ordinary applied sequence: inspect the data, clean what is wrong with it, look at it properly before modelling, then fit and compare classifiers on like-for-like terms.\n\n\n\n\nCleaning. Missing and implausible values identified and handled, with the choice recorded rather than applied silently.\nExploration. Distributions and relationships plotted before any model is fitted, so the modelling choices follow from the data rather than from habit.\nClassification. Several methods fitted to the same cleaned data.\nComparison. Models compared on a consistent basis, with the trade-offs stated rather than reduced to a single accuracy figure.\n\nWritten in R, with the report typeset in Typst.\n\n\n\ncode/analysis.R                           cleaning, plotting and model fitting\ncode/report.typ                           Typst source of the report\ndata/diabetes-dataset.csv                 the input dataset\nfigures/                                  generated plots\nreport/data-cleaning-visualisation.pdf    compiled report\n\n\n\ninstall.packages(c(\"ggplot2\", \"dplyr\", \"class\", \"rpart\"))\nsource(\"code/analysis.R\")\nThe script expects data/diabetes-dataset.csv relative to the repository root.\n\nCode: MIT. Report and figures: CC BY-NC-ND 4.0. See DISCLAIMER.md."
+  },
+  {
+    "objectID": "projects/data-science/index.html#the-problem",
+    "href": "projects/data-science/index.html#the-problem",
+    "title": "Diabetes Prediction: Cleaning, Visualisation and Classification",
+    "section": "",
+    "text": "A dataset of patient records with a mix of quantitative and categorical input variables, and a binary diabetes outcome. The work is the ordinary applied sequence: inspect the data, clean what is wrong with it, look at it properly before modelling, then fit and compare classifiers on like-for-like terms."
+  },
+  {
+    "objectID": "projects/data-science/index.html#method",
+    "href": "projects/data-science/index.html#method",
+    "title": "Diabetes Prediction: Cleaning, Visualisation and Classification",
+    "section": "",
+    "text": "Cleaning. Missing and implausible values identified and handled, with the choice recorded rather than applied silently.\nExploration. Distributions and relationships plotted before any model is fitted, so the modelling choices follow from the data rather than from habit.\nClassification. Several methods fitted to the same cleaned data.\nComparison. Models compared on a consistent basis, with the trade-offs stated rather than reduced to a single accuracy figure.\n\nWritten in R, with the report typeset in Typst."
+  },
+  {
+    "objectID": "projects/data-science/index.html#contents",
+    "href": "projects/data-science/index.html#contents",
+    "title": "Diabetes Prediction: Cleaning, Visualisation and Classification",
+    "section": "",
+    "text": "code/analysis.R                           cleaning, plotting and model fitting\ncode/report.typ                           Typst source of the report\ndata/diabetes-dataset.csv                 the input dataset\nfigures/                                  generated plots\nreport/data-cleaning-visualisation.pdf    compiled report"
+  },
+  {
+    "objectID": "projects/data-science/index.html#running-it",
+    "href": "projects/data-science/index.html#running-it",
+    "title": "Diabetes Prediction: Cleaning, Visualisation and Classification",
+    "section": "",
+    "text": "install.packages(c(\"ggplot2\", \"dplyr\", \"class\", \"rpart\"))\nsource(\"code/analysis.R\")\nThe script expects data/diabetes-dataset.csv relative to the repository root.\n\nCode: MIT. Report and figures: CC BY-NC-ND 4.0. See DISCLAIMER.md."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Soham Bhar",
+    "section": "",
+    "text": "Physics · Data Analytics · National University of Singapore\n\nHi! I am an undergraduate student reading Physics with a second major in Data Analytics, and I am also a part of NUS College. I love Physics (both as a subject and as a challenge) and particularly love the applications of Physics in seemingly unrelated areas such as AI and financial markets. My current experimental work has been spread across various fields including both simulation work as well as lab-bench work.\nThis repository is the record of that work. Every project here ships the code, the data it ran on, the figures it produced, and the written report.\n\nRepository Reuse conditions Selected work"
+  },
+  {
+    "objectID": "index.html#10-abstract",
+    "href": "index.html#10-abstract",
+    "title": "Soham Bhar",
+    "section": "[1.0] Abstract",
+    "text": "[1.0] Abstract\nTen studies from the experimental physics sequence, three computational projects, and two in data and signal processing. The emphasis throughout is on doing the numerical work by hand before reaching for a library, and on meticulously handling uncertainty all the way through to the quoted final results.\nTwo things distinguish this collection from a folder of submitted coursework. First, I have included some of the raw data. Spreadsheets, instrument exports, simulation input decks and so on. Second, the analysis that turned that data into each figure is included as well. A reader who doubts a number can follow it back to the measurement. That being said, I have deliberately excluded some data, scripts and results for the sake of brevity. For example, the XRD experiment alone had over 100 raw data files whereas my TRIM simulations had over 200 independent figures.\nLastly, I have not included any of the work I did during my role as a research assistant intern working in thin-film skyrmionic magnetic tunnel junction characterisation at A*STAR and NUS. This is because much of my group’s research is confidential, and unpublished (as is the status-quo in research groups).\n\n\nDegreeB.Sc. Physics, second major in Data Analytics\n\n\nInstitutionNational University of Singapore, NUS College\n\n\nExpectedMay 2028\n\n\nReports18 documents, 232 pages\n\n\nRepository535 files, MIT for code, CC BY-NC-ND for writing"
+  },
+  {
+    "objectID": "index.html#20-some-tools-used",
+    "href": "index.html#20-some-tools-used",
+    "title": "Soham Bhar",
+    "section": "[2.0] Some tools used",
+    "text": "[2.0] Some tools used\nHere are some tools/languages used in the work below.\nPython NumPy SciPy Matplotlib Jupyter MATLAB R Typst LaTeX Quarto Git SRIM / TRIM Excel\nNumerical methods. Fourth-order Runge-Kutta written from scratch, LU decomposition of a configuration-dependent mass matrix, eigenbasis decomposition against Airy functions, Monte-Carlo binary collision simulation, Poincaré sectioning, bifurcation mapping and Lyapunov divergence.\nExperimental methods. Resonance spectroscopy, beam profiling, Hall measurement across carrier types and temperature, Bragg diffraction, torsion dynamometry, and errors propagated to the quoted figure."
+  },
+  {
+    "objectID": "index.html#30-selected-work",
+    "href": "index.html#30-selected-work",
+    "title": "Soham Bhar",
+    "section": "[3.0] Selected work",
+    "text": "[3.0] Selected work\n\nDriven Quadruple Pendulum\n\n[3.1] PC3236 Computational Methods in Physics · Python, Jupyter, Typst\n\nFour coupled masses with no closed-form solution, numerically integrated with a hand-coded RK4 scheme at a fixed 1 ms step rather than a library solver, so the integration behaviour stays open to inspection. The 4x4 mass matrix is solved by LU decomposition at every stage. Validated against SciPy’s adaptive RK45 and agreeing to within one microradian over a 20 s trajectory, then characterised through Poincaré sections, bifurcation diagrams and Lyapunov divergence.\n\n\nQuantum Bouncer\n\n[3.2] PC2130 Quantum Mechanics 1 · Python\n\nA particle in a linear gravitational potential above a hard floor, one of the few systems with an exact solution in Airy functions. Energy eigenvalues taken from the zeros of the Airy function, a Gaussian packet decomposed onto that eigenbasis, and time evolution by resumming phase factors, so the propagation is exact rather than a finite-difference approximation. The packet spreads, decoheres into an interference pattern with no classical analogue, and later reassembles as a quantum revival.\n\n\nAsteroid Deflection in the Earth-Moon System\n\n[3.4] PC3246 Astrophysics I · Python, Jupyter, Typst\n\nOrbital requirements for deflecting an Earth-bound asteroid, set against the gravitational capture radius rather than Earth’s physical disc. Two intervention mechanisms are compared against that envelope, including a slab model for thermal ablation and the recoil it produces. The deflected trajectory is then propagated through the Earth-Moon system, and the outcome mapped against encounter phase. Joint work with Christopher Julian Lee Yung.\n\n\nIMU Characterisation and Dead Reckoning\n\n[3.5] Independent project · Python, NumPy, SciPy\n\nA consumer MEMS inertial sensor characterised with the overlapping Allan deviation, giving an angle random walk of 0.49 deg per root hour and a bias instability below 1.7 deg per hour. Those coefficients are then propagated through a strapdown dead-reckoning pipeline, which accumulates 26 m of position error in 60 s. The dominant term is not bias but attitude random walk, because a tilt of theta leaks g sin theta into the horizontal channel.\n\n\nDiabetes Prediction\n\n[3.6] DSA1101 Introduction to Data Science · R, Typst\n\nCleaning a patient dataset, visualising it before modelling rather than after, then fitting and comparing several classification methods on like-for-like terms. The cleaning decisions are recorded rather than applied silently.\n\n\nInteraction of Ions with Matter\n\n[3.3] PC3193 Experimental Physics II · SRIM, Python\n\nTwenty-five Monte-Carlo binary collision simulations of ion implantation, covering hydrogen, boron, argon and gold into beryllium, silicon and gallium arsenide across six orders of magnitude in energy. Ion ranges, damage profiles and sputtering yields extracted by scripted analysis. Every TRIM.IN input deck is published, so any figure in the report can be regenerated from scratch."
+  },
+  {
+    "objectID": "index.html#40-laboratory-record",
+    "href": "index.html#40-laboratory-record",
+    "title": "Soham Bhar",
+    "section": "[4.0] Laboratory record",
+    "text": "[4.0] Laboratory record\nNine bench experiments across PC2193 and PC3193, each published with its raw data and the workbooks or scripts the analysis was carried out in. The PC3193 reports carry a companion note setting out where every quoted uncertainty comes from.\n\n\n\nRef\nExperiment\nMeasured quantity\n\n\n\n\n[4.1]\nElectron Spin Resonance\ng-factor of a free radical by resonant microwave absorption\n\n\n[4.2]\nGaussian Beam Optics\nBeam waist, Rayleigh range and beam quality factor\n\n\n[4.3]\nHall Effect in Germanium\nCarrier concentration and mobility, n-type and p-type\n\n\n[4.4]\nX-Ray Diffraction\nLattice constants of LiF and KBr, and Planck’s constant\n\n\n[4.5]\nMagnetic Moments\nTorque in a Helmholtz field against five variables\n\n\n[4.6]\nX-Ray Characteristics\nBragg spectra, the Duane-Hunt limit, and K-edges against Moseley’s law\n\n\n[4.7]\nThe Paschen Curve\nBreakdown voltage against pressure-distance product\n\n\n[4.8]\nZeeman Effect\nSplitting of the cadmium red line, and the Bohr magneton\n\n\n[4.9]\nMagnetostriction\nLength change under an applied field, by interference fringe counting"
+  },
+  {
+    "objectID": "index.html#50-reproducibility",
+    "href": "index.html#50-reproducibility",
+    "title": "Soham Bhar",
+    "section": "[5.0] Reproducibility",
+    "text": "[5.0] Reproducibility\nFourteen CSV runs sit behind the Hall effect report, including zero-field and zero-current controls. Four workbooks sit behind the X-ray diffraction analysis. Forty simulation input decks sit behind the SRIM study. The bulk per-ion collision dumps are not published, since SRIM regenerates them from the decks, but everything needed to do so is here.\nWhere the analysis was carried out in Excel, the workbook is published with its plots and fitting intact rather than reduced to a table of results."
+  },
+  {
+    "objectID": "index.html#60-terms",
+    "href": "index.html#60-terms",
+    "title": "Soham Bhar",
+    "section": "[6.0] Terms",
+    "text": "[6.0] Terms\nMany of these are graded submissions published as a portfolio: they are not a study aid, and reproducing any part of them as your own work is plagiarism.\nRead the reuse conditions before using anything here.\nWork from my research internship is excluded. That data and those results belong to the research group and are not mine to publish."
+  },
+  {
+    "objectID": "projects/collisions-thermal-ablation/index.html",
+    "href": "projects/collisions-thermal-ablation/index.html",
+    "title": "Asteroid Deflection in the Earth-Moon System",
+    "section": "",
+    "text": "Orbital requirements for deflecting an Earth-bound asteroid, and two intervention mechanisms compared against them. Submitted for PC3246 Astrophysics I.\nRead the report (PDF)\n\n\n\nMinimum deflection velocity\n\n\n\n\nAn asteroid impact is one of the few natural hazards that can be prevented outright, given enough warning. A small velocity change applied early grows into a large along-track displacement by the time of the predicted encounter, so the required change scales roughly as the inverse of the warning time.\nTwo features complicate the geometry. Earth’s gravity bends an approaching trajectory inward, so a body need not be aimed at the geometric disc to strike: the relevant target is the capture radius, which exceeds Earth’s radius by a factor set by the ratio of escape speed to approach speed. The Moon then perturbs the encounter further.\n\n\n\n\nCapture geometry. The deflection requirement is set against the capture radius rather than Earth’s physical radius, with the gravitational focusing factor carried explicitly.\nMinimum velocity change. The required impulse is derived as a function of warning time and approach speed, giving the envelope the intervention has to clear.\nThermal ablation. A slab model for laser or solar ablation, with the recoil impulse following from the mass loss rate.\nEarth-Moon encounter. The deflected trajectory is propagated through the Earth-Moon system rather than treating Earth in isolation.\nPhase sensitivity. The outcome is mapped against the phase of the encounter, which sets how much of the deflection is usefully converted into miss distance.\n\n\n\n\n\n\n\nFigure\nShows\n\n\n\n\nA1_dvmin.png\nMinimum velocity change against warning time\n\n\nA2_ablation.png\nThermal ablation model and the recoil it produces\n\n\nA3_requirements.png\nIntervention requirements against the deflection envelope\n\n\nA4_encounter.png\nTrajectory through the Earth-Moon system\n\n\nA5_phase.png\nSensitivity of the outcome to encounter phase\n\n\n\n\n\n\ncode/asteroid_deflection.ipynb   model, propagation and figure generation\ncode/report.typ                  Typst source of the report\nfigures/                         generated plots\nreport/asteroid-deflection.pdf   compiled report\n\n\n\nThis report is joint work with Christopher Julian Lee Yung. The modelling and the written report were produced together.\n\n\n\npip install numpy scipy matplotlib\njupyter lab code/asteroid_deflection.ipynb\n\nCode: MIT. Report and figures: CC BY-NC-ND 4.0. See DISCLAIMER.md."
+  },
+  {
+    "objectID": "projects/collisions-thermal-ablation/index.html#the-problem",
+    "href": "projects/collisions-thermal-ablation/index.html#the-problem",
+    "title": "Asteroid Deflection in the Earth-Moon System",
+    "section": "",
+    "text": "An asteroid impact is one of the few natural hazards that can be prevented outright, given enough warning. A small velocity change applied early grows into a large along-track displacement by the time of the predicted encounter, so the required change scales roughly as the inverse of the warning time.\nTwo features complicate the geometry. Earth’s gravity bends an approaching trajectory inward, so a body need not be aimed at the geometric disc to strike: the relevant target is the capture radius, which exceeds Earth’s radius by a factor set by the ratio of escape speed to approach speed. The Moon then perturbs the encounter further."
+  },
+  {
+    "objectID": "projects/collisions-thermal-ablation/index.html#method",
+    "href": "projects/collisions-thermal-ablation/index.html#method",
+    "title": "Asteroid Deflection in the Earth-Moon System",
+    "section": "",
+    "text": "Capture geometry. The deflection requirement is set against the capture radius rather than Earth’s physical radius, with the gravitational focusing factor carried explicitly.\nMinimum velocity change. The required impulse is derived as a function of warning time and approach speed, giving the envelope the intervention has to clear.\nThermal ablation. A slab model for laser or solar ablation, with the recoil impulse following from the mass loss rate.\nEarth-Moon encounter. The deflected trajectory is propagated through the Earth-Moon system rather than treating Earth in isolation.\nPhase sensitivity. The outcome is mapped against the phase of the encounter, which sets how much of the deflection is usefully converted into miss distance."
+  },
+  {
+    "objectID": "projects/collisions-thermal-ablation/index.html#figures",
+    "href": "projects/collisions-thermal-ablation/index.html#figures",
+    "title": "Asteroid Deflection in the Earth-Moon System",
+    "section": "",
+    "text": "Figure\nShows\n\n\n\n\nA1_dvmin.png\nMinimum velocity change against warning time\n\n\nA2_ablation.png\nThermal ablation model and the recoil it produces\n\n\nA3_requirements.png\nIntervention requirements against the deflection envelope\n\n\nA4_encounter.png\nTrajectory through the Earth-Moon system\n\n\nA5_phase.png\nSensitivity of the outcome to encounter phase"
+  },
+  {
+    "objectID": "projects/collisions-thermal-ablation/index.html#contents",
+    "href": "projects/collisions-thermal-ablation/index.html#contents",
+    "title": "Asteroid Deflection in the Earth-Moon System",
+    "section": "",
+    "text": "code/asteroid_deflection.ipynb   model, propagation and figure generation\ncode/report.typ                  Typst source of the report\nfigures/                         generated plots\nreport/asteroid-deflection.pdf   compiled report"
+  },
+  {
+    "objectID": "projects/collisions-thermal-ablation/index.html#a-note-on-authorship",
+    "href": "projects/collisions-thermal-ablation/index.html#a-note-on-authorship",
+    "title": "Asteroid Deflection in the Earth-Moon System",
+    "section": "",
+    "text": "This report is joint work with Christopher Julian Lee Yung. The modelling and the written report were produced together."
+  },
+  {
+    "objectID": "projects/collisions-thermal-ablation/index.html#running-it",
+    "href": "projects/collisions-thermal-ablation/index.html#running-it",
+    "title": "Asteroid Deflection in the Earth-Moon System",
+    "section": "",
+    "text": "pip install numpy scipy matplotlib\njupyter lab code/asteroid_deflection.ipynb\n\nCode: MIT. Report and figures: CC BY-NC-ND 4.0. See DISCLAIMER.md."
+  },
+  {
+    "objectID": "projects/experimental-physics/index.html",
+    "href": "projects/experimental-physics/index.html",
+    "title": "Experimental Physics",
+    "section": "",
+    "text": "Laboratory experiments and simulation work from the experimental physics sequence at NUS. Experiments A to E are from PC2193 Experimental Physics; everything below them is from PC3193 Experimental Physics II, as is everything added here from now on. Each report covers the measurement, the error analysis, and the comparison against theory.\nMost of the PC3193 reports are published with a companion note setting out where every quoted uncertainty comes from, including the formula, the partial derivatives used to propagate it, and a worked example.\nAlongside every report is the material it was built from: raw data, the spreadsheets the analysis was carried out in, the analysis scripts, and the figures. Several of these experiments were analysed entirely in Excel, so the workbooks contain the plots and the fitting as well as the numbers.\n\n\n\nReport\nExperiment\nWhat was measured\nSupporting material\n\n\n\n\nExperiment A\nElectron Spin Resonance\nThe g-factor of a free radical, via resonant microwave absorption in a uniform magnetic field\nData and analysis workbook\n\n\nExperiment B\nPropagation of Laser Light: Gaussian Beam Optics\nBeam waist, Rayleigh range and beam quality factor, from transverse intensity profiles fitted to the Gaussian beam propagation model\nRaw data, 4 Python scripts, apparatus photographs\n\n\nExperiment C\nHall Effect in n- and p-type Germanium\nCarrier concentration, mobility and Hall coefficient, confirming the sign reversal of the Hall voltage between carrier types\n14 CSV runs across three sub-experiments\n\n\nExperiment D\nX-Ray Diffraction of Crystals\nLattice constants of LiF and KBr by Bragg diffraction, and Planck’s constant from the Duane-Hunt relation\n4 workbooks, 8 scan and analysis figures\n\n\nExperiment E\nUnderstanding Magnetic Moments\nTorque on a current-carrying loop in a Helmholtz field, against coil current, turns, angle, sample current and diameter, with the Helmholtz constant compared to theory\nRaw data and modified-approach workbooks\n\n\nSimulation\nInteraction of Ions with Matter: Computer Simulations (PC3193)\nIon ranges, damage profiles and sputtering yields from Monte-Carlo binary collision simulations in SRIM\n25 simulation runs, 10 scripts, 51 figures\n\n\nX-Ray Characteristics\nX-Ray Characteristics and Interactions with Matter\nBragg spectra and the Duane-Hunt limit, then K-edge absorption across Ag, In and Mo tested against Moseley’s law\n8 scripts, 6 plots, result tables, methods note\n\n\nPlasma Physics\nThe Paschen Curve\nBreakdown voltage against pressure-distance product, fitted both linearly and by non-linear least squares, with the gauge offset calibrated separately\nRaw workbook, fitting scripts, 4 figures\n\n\nZeeman Effect\nZeeman Effect\nSplitting of the cadmium red line in an applied magnetic field, with fringe identification and the Bohr magneton extracted from the splitting\nRaw workbook, 7 analysis scripts, apparatus photographs\n\n\nMagnetostriction\nMagnetostriction with the Michelson Interferometer\nLength change of ferromagnetic samples under an applied field, measured by counting interference fringes, with drift correction applied\nRaw workbook, fringe images, 3 result figures\n\n\n\n\n\nAarav Bindawala was my lab partner and part of the data collection was done together. All analysis, discussion, interpretations and conclusions are independently my own.\n\n\n\nEach experiment follows the same structure: characterise the apparatus, take measurements across a controlled parameter, propagate uncertainties through to the derived quantity, and compare the result against the accepted value with a stated error budget. The reports show the fitting procedure and the reasoning behind each source of uncertainty, not just the final number.\nThe SRIM work is the exception, being simulation rather than bench measurement. It follows the same discipline in a different setting: the input decks (TRIM.IN) that define every run are included, so any result in the report can be reproduced from scratch.\n\n\n\nreports_data_figures/\n  electron_spin_resonance/   report, data and analysis workbook\n  gaussian_beam_optics/      report, raw data, Python scripts, apparatus photographs\n  hall_effect/               report, 14 CSV runs in exp1/ exp2/ exp3/\n  XRay_diffraction/          report, 4 workbooks, 8 figures\n  magnetic_moments/          report, raw data and analysis workbooks\n  SRIM_simulations/          report, 10 scripts, 25 runs, 51 figures\n  xray_characteristics/      report, methods note, 8 scripts, 6 plots, sample traces\n  plasma_physics/            report, error note, fitting scripts, 4 figures\n  zeeman_effect/             report, error note, 7 scripts, figures and photographs\n  magnetostriction/          report, error note, fringe images, 3 result figures\n\n\nSRIM writes a per-ion record of every collision, and for these runs those records came to several gigabytes. What is committed here is the reproducible subset: the TRIM.IN input deck for every run, the compact summary outputs SRIM produces alongside them (TDATA, RANGE, RANGE_3D, IONIZ, PHONON, VACANCY, E2RECOIL, LATERAL, NOVAC), the scripts that drive the runs and build the plots, and the figures used in the report. The bulk per-ion dumps (SPUTTER, COLLISON, EXYZ) are not included, since SRIM regenerates them from the input decks.\n\n\n\n\nThese are my own graded submissions, published as a portfolio. They are not licensed for reuse and are not a study aid for anyone currently taking PC2193 or PC3193. Read DISCLAIMER.md first.\n\nReports and figures: CC BY-NC-ND 4.0. Code and scripts: MIT."
+  },
+  {
+    "objectID": "projects/experimental-physics/index.html#a-note-on-experiment-e",
+    "href": "projects/experimental-physics/index.html#a-note-on-experiment-e",
+    "title": "Experimental Physics",
+    "section": "",
+    "text": "Aarav Bindawala was my lab partner and part of the data collection was done together. All analysis, discussion, interpretations and conclusions are independently my own."
+  },
+  {
+    "objectID": "projects/experimental-physics/index.html#approach",
+    "href": "projects/experimental-physics/index.html#approach",
+    "title": "Experimental Physics",
+    "section": "",
+    "text": "Each experiment follows the same structure: characterise the apparatus, take measurements across a controlled parameter, propagate uncertainties through to the derived quantity, and compare the result against the accepted value with a stated error budget. The reports show the fitting procedure and the reasoning behind each source of uncertainty, not just the final number.\nThe SRIM work is the exception, being simulation rather than bench measurement. It follows the same discipline in a different setting: the input decks (TRIM.IN) that define every run are included, so any result in the report can be reproduced from scratch."
+  },
+  {
+    "objectID": "projects/experimental-physics/index.html#layout",
+    "href": "projects/experimental-physics/index.html#layout",
+    "title": "Experimental Physics",
+    "section": "",
+    "text": "reports_data_figures/\n  electron_spin_resonance/   report, data and analysis workbook\n  gaussian_beam_optics/      report, raw data, Python scripts, apparatus photographs\n  hall_effect/               report, 14 CSV runs in exp1/ exp2/ exp3/\n  XRay_diffraction/          report, 4 workbooks, 8 figures\n  magnetic_moments/          report, raw data and analysis workbooks\n  SRIM_simulations/          report, 10 scripts, 25 runs, 51 figures\n  xray_characteristics/      report, methods note, 8 scripts, 6 plots, sample traces\n  plasma_physics/            report, error note, fitting scripts, 4 figures\n  zeeman_effect/             report, error note, 7 scripts, figures and photographs\n  magnetostriction/          report, error note, fringe images, 3 result figures\n\n\nSRIM writes a per-ion record of every collision, and for these runs those records came to several gigabytes. What is committed here is the reproducible subset: the TRIM.IN input deck for every run, the compact summary outputs SRIM produces alongside them (TDATA, RANGE, RANGE_3D, IONIZ, PHONON, VACANCY, E2RECOIL, LATERAL, NOVAC), the scripts that drive the runs and build the plots, and the figures used in the report. The bulk per-ion dumps (SPUTTER, COLLISON, EXYZ) are not included, since SRIM regenerates them from the input decks."
+  },
+  {
+    "objectID": "projects/experimental-physics/index.html#a-note-on-these-reports",
+    "href": "projects/experimental-physics/index.html#a-note-on-these-reports",
+    "title": "Experimental Physics",
+    "section": "",
+    "text": "These are my own graded submissions, published as a portfolio. They are not licensed for reuse and are not a study aid for anyone currently taking PC2193 or PC3193. Read DISCLAIMER.md first.\n\nReports and figures: CC BY-NC-ND 4.0. Code and scripts: MIT."
+  },
+  {
+    "objectID": "projects/quantum-bouncer/index.html",
+    "href": "projects/quantum-bouncer/index.html",
+    "title": "Quantum Bouncer",
+    "section": "",
+    "text": "Time evolution of a quantum particle bouncing in a uniform gravitational field. Submitted for PC2130 Quantum Mechanics 1.\nRead the report (PDF)\n\n\nThe “quantum bouncer” is a particle in a linear gravitational potential above a hard floor. It is one of the few systems with an exact analytic solution in terms of Airy functions, which makes it a clean setting to watch genuinely non-classical behaviour: a wave packet that spreads, collapses, and then periodically reassembles itself.\n\n\n\n\nEnergy eigenvalues obtained from the zeros of the Airy function, with the eigenstates normalised numerically.\nAn initial Gaussian wave packet decomposed onto that eigenbasis.\nTime evolution by applying the phase factor of each eigenstate and resumming, so the propagation is exact rather than a finite-difference approximation.\nNumPy for the array operations, SciPy for numerical integration and the Airy special functions, Matplotlib for the visualisation.\n\n\n\n\nThe packet initially behaves like a classical bouncing ball, then decoheres into an interference pattern with no classical analogue, and later undergoes quantum revivals, reassembling close to its original shape after a characteristic revival time.\n\n\n\ncode/quantum_bouncer.py                simulation and plotting\nreport/quantum-bouncer.pdf             compiled report\n\n\n\npip install numpy scipy matplotlib\npython code/quantum_bouncer.py\n\nCode: MIT. Report and figures: CC BY-NC-ND 4.0. See DISCLAIMER.md."
+  },
+  {
+    "objectID": "projects/quantum-bouncer/index.html#the-problem",
+    "href": "projects/quantum-bouncer/index.html#the-problem",
+    "title": "Quantum Bouncer",
+    "section": "",
+    "text": "The “quantum bouncer” is a particle in a linear gravitational potential above a hard floor. It is one of the few systems with an exact analytic solution in terms of Airy functions, which makes it a clean setting to watch genuinely non-classical behaviour: a wave packet that spreads, collapses, and then periodically reassembles itself."
+  },
+  {
+    "objectID": "projects/quantum-bouncer/index.html#method",
+    "href": "projects/quantum-bouncer/index.html#method",
+    "title": "Quantum Bouncer",
+    "section": "",
+    "text": "Energy eigenvalues obtained from the zeros of the Airy function, with the eigenstates normalised numerically.\nAn initial Gaussian wave packet decomposed onto that eigenbasis.\nTime evolution by applying the phase factor of each eigenstate and resumming, so the propagation is exact rather than a finite-difference approximation.\nNumPy for the array operations, SciPy for numerical integration and the Airy special functions, Matplotlib for the visualisation."
+  },
+  {
+    "objectID": "projects/quantum-bouncer/index.html#what-it-shows",
+    "href": "projects/quantum-bouncer/index.html#what-it-shows",
+    "title": "Quantum Bouncer",
+    "section": "",
+    "text": "The packet initially behaves like a classical bouncing ball, then decoheres into an interference pattern with no classical analogue, and later undergoes quantum revivals, reassembling close to its original shape after a characteristic revival time."
+  },
+  {
+    "objectID": "projects/quantum-bouncer/index.html#contents",
+    "href": "projects/quantum-bouncer/index.html#contents",
+    "title": "Quantum Bouncer",
+    "section": "",
+    "text": "code/quantum_bouncer.py                simulation and plotting\nreport/quantum-bouncer.pdf             compiled report"
+  },
+  {
+    "objectID": "projects/quantum-bouncer/index.html#running-it",
+    "href": "projects/quantum-bouncer/index.html#running-it",
+    "title": "Quantum Bouncer",
+    "section": "",
+    "text": "pip install numpy scipy matplotlib\npython code/quantum_bouncer.py\n\nCode: MIT. Report and figures: CC BY-NC-ND 4.0. See DISCLAIMER.md."
   }
 ]

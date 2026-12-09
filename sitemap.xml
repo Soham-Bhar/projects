@@ -1,19 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://Soham-Bhar.github.io/projects/projects/quantum-bouncer/index.html</loc>
-    <lastmod>2026-09-08T11:34:55.792Z</lastmod>
-  </url>
-  <url>
-    <loc>https://Soham-Bhar.github.io/projects/projects/experimental-physics/index.html</loc>
-    <lastmod>2026-09-08T11:34:55.651Z</lastmod>
-  </url>
-  <url>
-    <loc>https://Soham-Bhar.github.io/projects/index.html</loc>
-    <lastmod>2026-09-08T11:34:55.650Z</lastmod>
+    <loc>https://Soham-Bhar.github.io/projects/projects/sensor-processing/index.html</loc>
+    <lastmod>2026-12-09T06:45:15.885Z</lastmod>
   </url>
   <url>
     <loc>https://Soham-Bhar.github.io/projects/projects/quadruple-pendulum/index.html</loc>
-    <lastmod>2026-09-08T11:34:55.785Z</lastmod>
+    <lastmod>2026-12-09T06:45:15.865Z</lastmod>
+  </url>
+  <url>
+    <loc>https://Soham-Bhar.github.io/projects/projects/data-science/index.html</loc>
+    <lastmod>2026-12-09T06:45:15.688Z</lastmod>
+  </url>
+  <url>
+    <loc>https://Soham-Bhar.github.io/projects/index.html</loc>
+    <lastmod>2026-12-09T06:45:15.671Z</lastmod>
+  </url>
+  <url>
+    <loc>https://Soham-Bhar.github.io/projects/projects/collisions-thermal-ablation/index.html</loc>
+    <lastmod>2026-12-09T06:45:15.673Z</lastmod>
+  </url>
+  <url>
+    <loc>https://Soham-Bhar.github.io/projects/projects/experimental-physics/index.html</loc>
+    <lastmod>2026-12-09T06:45:15.692Z</lastmod>
+  </url>
+  <url>
+    <loc>https://Soham-Bhar.github.io/projects/projects/quantum-bouncer/index.html</loc>
+    <lastmod>2026-12-09T06:45:15.873Z</lastmod>
   </url>
 </urlset>
